@@ -1,0 +1,27 @@
+[project]
+name = "ramie-robota"
+version = "1.0.0"
+description = "Training of a robot arm that grasps toys: MuJoCo Warp and PPO"
+requires-python = ">=3.11"
+dependencies = ["mujoco==4.2.0", "mujoco-warp==4.2.0", "numpy", "torch>=2.9"]
+
+[project.optional-dependencies]
+dev = ["pytest", "ruff"]
+meshes = ["trimesh", "fast-simplification", "scipy", "networkx"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests/py"]
+pythonpath = ["."]
+
+[tool.ruff]
+line-length = 180
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "N"]
+ignore = ["N806"]
+
+[build-system]
+requires = ["setuptools>=70"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+packages = ["trening"]

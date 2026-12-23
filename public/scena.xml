@@ -1,0 +1,84 @@
+<mujoco model="ramie">
+  <compiler angle="radian" autolimits="true"/>
+  <option timestep="0.005" iterations="8" ls_iterations="12" integrator="implicitfast" cone="pyramidal"><flag eulerdamp="disable"/></option>
+  <default>
+    <joint armature="0.1" damping="1" axis="0 0 1" range="-2.8973 2.8973"/>
+    <general dyntype="none" biastype="affine"/>
+    <default class="finger"><joint axis="0 1 0" type="slide" range="0 0.04"/></default>
+    <default class="arm"><geom contype="1" conaffinity="0" friction="0.3 0.005 0.0001"/></default>
+    <default class="hand"><geom contype="1" conaffinity="4" friction="0.4 0.01 0.0005" solimp="0.95 0.99 0.001" solref="0.01 1"/></default>
+    <default class="table"><geom contype="4" conaffinity="0" friction="0.4 0.005 0.0001"/></default>
+    <default class="toy"><geom contype="2" conaffinity="7" condim="4" solimp="0.95 0.99 0.001" solref="0.01 1"/></default>
+  </default>
+  <worldbody>
+    <geom name="table" type="plane" size="2 2 0.05" class="table"/>
+    <geom type="box" pos="0.4000 -0.5000 0.0040" size="0.1300 0.1300 0.0040" class="table"/>
+    <geom type="box" pos="0.2660 -0.5000 0.0550" size="0.0040 0.1380 0.0550" class="table"/>
+    <geom type="box" pos="0.5340 -0.5000 0.0550" size="0.0040 0.1380 0.0550" class="table"/>
+    <geom type="box" pos="0.4000 -0.6340 0.0550" size="0.1380 0.0040 0.0550" class="table"/>
+    <geom type="box" pos="0.4000 -0.3660 0.0550" size="0.1380 0.0040 0.0550" class="table"/>
+    <body name="link0" gravcomp="1">
+      <geom type="cylinder" size="0.075 0.07" pos="-0.03 0 0.07" class="arm"/>
+      <body name="link1" pos="0 0 0.333" gravcomp="1">
+        <inertial mass="4.970684" pos="0.003875 0.002081 -0.04762" fullinertia="0.70337 0.70661 0.0091170 -0.00013900 0.0067720 0.019169"/>
+        <joint name="joint1" damping="40"/>
+        <body name="link2" quat="1 -1 0 0" gravcomp="1">
+          <inertial mass="0.646926" pos="-0.003141 -0.02872 0.003495" fullinertia="0.0079620 2.8110e-2 2.5995e-2 -3.925e-3 1.0254e-2 7.04e-4"/>
+          <joint name="joint2" range="-1.7628 1.7628" damping="40"/>
+          <geom type="capsule" fromto="0 0 0 0 -0.27 0" size="0.058" class="arm"/>
+          <body name="link3" pos="0 -0.316 0" quat="1 1 0 0" gravcomp="1">
+            <joint name="joint3" damping="40"/>
+            <inertial mass="3.228604" pos="2.7518e-2 3.9252e-2 -6.6502e-2" fullinertia="3.7242e-2 3.6155e-2 1.083e-2 -4.761e-3 -1.1396e-2 -1.2805e-2"/>
+            <body name="link4" pos="0.0825 0 0" quat="1 1 0 0" gravcomp="1">
+              <inertial mass="3.587895" pos="-5.317e-2 1.04419e-1 2.7454e-2" fullinertia="2.5853e-2 1.9552e-2 2.8323e-2 7.796e-3 -1.332e-3 8.641e-3"/>
+              <joint name="joint4" range="-3.0718 -0.0698" damping="40"/>
+              <geom type="capsule" fromto="-0.0825 0.06 0 -0.0825 0.3 0" size="0.058" class="arm"/>
+              <body name="link5" pos="-0.0825 0.384 0" quat="1 -1 0 0" gravcomp="1">
+                <inertial mass="1.225946" pos="-1.1953e-2 4.1065e-2 -3.8437e-2" fullinertia="3.5549e-2 2.9474e-2 8.627e-3 -2.117e-3 -4.037e-3 2.29e-4"/>
+                <joint name="joint5" damping="2"/>
+                <body name="link6" quat="1 1 0 0" gravcomp="1">
+                  <inertial mass="1.666555" pos="6.0149e-2 -1.4117e-2 -1.0517e-2" fullinertia="1.964e-3 4.354e-3 5.433e-3 1.09e-4 -1.158e-3 3.41e-4"/>
+                  <joint name="joint6" range="-0.0175 3.7525" damping="2"/>
+                  <geom type="capsule" fromto="0.02 0 0 0.088 0 0" size="0.05" class="arm"/>
+                  <body name="link7" pos="0.088 0 0" quat="1 1 0 0" gravcomp="1">
+                    <inertial mass="7.35522e-01" pos="1.0517e-2 -4.252e-3 6.1597e-2" fullinertia="1.2516e-2 1.0027e-2 4.815e-3 -4.28e-4 -1.196e-3 -7.41e-4"/>
+                    <joint name="joint7" damping="2"/>
+                    <body name="hand" pos="0 0 0.107" quat="0.9238795 0 0 -0.3826834" gravcomp="1">
+                      <inertial mass="0.73" pos="-0.01 0 0.03" diaginertia="0.001 0.0025 0.0017"/>
+                      <geom name="palm" type="capsule" size="0.032 0.066" quat="1 1 0 0" pos="0 0 0.03" class="hand"/>
+                      <site name="gripper" pos="0 0 0.1034"/>
+                      <body name="left_finger" pos="0 0 0.0584" gravcomp="1">
+                        <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>
+                        <joint name="finger_joint1" class="finger" damping="10"/>
+                        <geom type="box" size="0.0105 0.0105 0.027" pos="0 0.0145 0.027" class="hand"/>
+                        <geom name="left_pad" type="box" size="0.009 0.0058 0.0095" pos="0 0.0058 0.0447" class="hand"/>
+                      </body>
+                      <body name="right_finger" pos="0 0 0.0584" quat="0 0 0 1" gravcomp="1">
+                        <inertial mass="0.015" pos="0 0 0" diaginertia="2.375e-6 2.375e-6 7.5e-7"/>
+                        <joint name="finger_joint2" class="finger" damping="10"/>
+                        <geom type="box" size="0.0105 0.0105 0.027" pos="0 0.0145 0.027" class="hand"/>
+                        <geom name="right_pad" type="box" size="0.009 0.0058 0.0095" pos="0 0.0058 0.0447" class="hand"/>
+                      </body>
+                    </body>
+                  </body>
+                </body>
+              </body>
+            </body>
+          </body>
+        </body>
+      </body>
+    </body>
+    <!--toys-->
+  </worldbody>
+  <equality><joint joint1="finger_joint1" joint2="finger_joint2" solimp="0.95 0.99 0.001" solref="0.005 1"/></equality>
+  <actuator>
+    <position name="motor1" joint="joint1" kp="1000" kv="20" ctrlrange="-2.8973 2.8973" forcerange="-87 87"/>
+    <position name="motor2" joint="joint2" kp="1000" kv="20" ctrlrange="-1.7628 1.7628" forcerange="-87 87"/>
+    <position name="motor3" joint="joint3" kp="750" kv="4" ctrlrange="-2.8973 2.8973" forcerange="-87 87"/>
+    <position name="motor4" joint="joint4" kp="750" kv="4" ctrlrange="-3.0718 -0.0698" forcerange="-87 87"/>
+    <position name="motor5" joint="joint5" kp="300" kv="2" ctrlrange="-2.8973 2.8973" forcerange="-12 12"/>
+    <position name="motor6" joint="joint6" kp="300" kv="2" ctrlrange="-0.0175 3.7525" forcerange="-12 12"/>
+    <position name="motor7" joint="joint7" kp="300" kv="2" ctrlrange="-2.8973 2.8973" forcerange="-12 12"/>
+    <general name="grip" joint="finger_joint1" ctrlrange="0 0.04" gainprm="350 0 0" biasprm="0 -350 -10" forcerange="-60 60"/>
+  </actuator>
+</mujoco>

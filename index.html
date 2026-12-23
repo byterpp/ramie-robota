@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ramię robota</title>
+<meta name="description" content="Ramię robota, które samo nauczyło się chwytać. Podaj mu zabawkę, wyrwij ją, popchnij je i zobacz, co zrobi.">
+<meta name="theme-color" content="#bfd8d6">
+<meta property="og:title" content="Ramię robota">
+<meta property="og:description" content="Samo nauczyło się chwytać. Podaj mu zabawkę albo mu przeszkadzaj.">
+<meta property="og:image" content="https://byterpp.github.io/ramie-robota/preview.jpg">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231f3440'/%3E%3Cpath d='M16 5v8M9 26v-6l3-7h8l3 7v6' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linejoin='round' stroke-linecap='round'/%3E%3Crect x='12.500' y='20' width='7' height='7' rx='1.200' fill='%23d8432f'/%3E%3C/svg%3E">
+</head>
+<body>
+<main id="room">
+  <div id="scene">
+    <canvas id="view" aria-label="Ramię robota przy stole z zabawkami. Przeciągnij zabawkę, żeby ją podać, albo ramię, żeby je popchnąć."></canvas>
+    <header>
+      <h1>Ramię robota</h1>
+      <p id="story"></p>
+    </header>
+    <p id="help" role="status"></p>
+    <dl id="score">
+      <div><dt>w skrzynce</dt><dd id="s-box">0</dd></div>
+      <div><dt>z Twojej ręki</dt><dd id="s-hand">0</dd></div>
+      <div><dt>upuszczone</dt><dd id="s-lost">0</dd></div>
+    </dl>
+    <p id="loading">Wczytuję fizykę i sieć…</p>
+  </div>
+
+  <aside id="panel" aria-label="Nauka i przeszkody">
+    <section>
+      <h2>Ile ćwiczyło</h2>
+      <p id="age"></p>
+      <div id="chart"></div>
+      <input id="snapshot" type="range" min="0" value="0" step="1" aria-label="Etap nauki">
+      <p class="note" id="chart-note"></p>
+    </section>
+    <section>
+      <h2>Pewność siebie</h2>
+      <canvas id="trust" width="600" height="120" aria-hidden="true"></canvas>
+      <p class="note">Tak sieć ocenia swoje szanse w tej chwili. Wyrwij jej coś i patrz.</p>
+    </section>
+    <section>
+      <h2>Podawaj i przeszkadzaj</h2>
+      <div class="grid">
+        <button id="offer" class="wide main">Podaj zabawkę</button>
+        <button id="snatch">Wyrwij zabawkę</button>
+        <button id="shove">Szturchnij ramię</button>
+        <button id="slippery" aria-pressed="false">Śliskie zabawki</button>
+        <button id="heavy" aria-pressed="false">Ciężkie zabawki</button>
+        <button id="spill" class="wide">Wysyp skrzynkę na stół</button>
+      </div>
+    </section>
+  </aside>
+</main>
+<script type="module" src="/src/main.js"></script>
+</body>
+</html>

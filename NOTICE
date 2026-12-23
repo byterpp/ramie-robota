@@ -1,0 +1,12 @@
+The robot arm (public/ramie.glb, and masses, joints and motors in trening/scene.py and public/scena.xml)
+is derived from the Franka Emika Panda model in MuJoCo Menagerie:
+
+  https://github.com/google-deepmind/mujoco_menagerie/tree/main/franka_emika_panda
+  Copyright Franka Emika GmbH and the MuJoCo Menagerie contributors
+  Licensed under the Apache License, Version 2.0: https://www.apache.org/licenses/LICENSE-2.0
+
+Changes: visual meshes were merged by material and simplified from 135 to 30 thousand triangles;
+collision shapes were replaced with boxes, capsules and cylinders.
+
+MuJoCo (public WebAssembly build, npm package @mujoco/mujoco), Copyright DeepMind Technologies Limited,
+is used under the same licence.

@@ -1,0 +1,29 @@
+{
+  "name": "ramie-robota",
+  "private": true,
+  "version": "1.0.0",
+  "type": "module",
+  "description": "A robot arm that taught itself to grasp in simulation; hand it toys and get in its way, in the browser",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "test": "node --test tests/js/*.test.js",
+    "test:browser": "node tests/browser/run.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@fontsource-variable/nunito": "^5.3.1",
+    "@mujoco/mujoco": "^4.2.0",
+    "three": "^0.188.0"
+  },
+  "devDependencies": {
+    "playwright-core": "^1.66.1",
+    "vite": "^8.4.5"
+  },
+  "homepage": "https://byterpp.github.io/ramie-robota/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/byterpp/ramie-robota.git"
+  }
+}
